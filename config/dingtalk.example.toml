@@ -1,0 +1,49 @@
+# 钉钉企业内部应用配置示例。
+# 复制为 config/dingtalk.toml 并填入真实值；配置文件不要提交到版本库。
+#
+# 凭据来自「钉钉开发者后台 → 应用详情」：
+#   AppKey / AppSecret（新版文档称 Client ID / Client Secret）
+# 机器人相关：
+#   robot_secret  = 自定义群机器人「加签」里的 SEC 开头密钥（可选）
+#   robot_code    = 企业机器人 robotCode（发群聊消息时必填）
+# 工作通知：
+#   agent_id      = 微应用 AgentId（发送工作通知时必填）
+#
+# 采集范围全部可选：没配置的能力会被跳过，pull 不会整体失败。
+
+[dingtalk]
+app_key = "dingxxxxxxxxxxxxxxxx"
+app_secret = "REPLACE_ME_APP_SECRET"
+
+# 自定义群机器人加签密钥（没有就删掉这一行）
+robot_secret = "SECxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+# 企业机器人编码（发送到指定会话时使用）
+robot_code = "dingxxxxxxxxxxxxxxxx"
+corp_id = "dingxxxxxxxxxxxxxxxx"
+agent_id = 123456789
+
+# 新版 / 旧版域名，一般不用改。
+api_base = "https://api.dingtalk.com"
+oapi_base = "https://oapi.dingtalk.com"
+
+timeout = 10.0
+max_retries = 3
+retry_base_delay = 0.5
+todo_source_id_prefix = "campus-agent"
+
+# ---- 采集所需标识 ----------------------------------------------------------
+# 待办/日程接口路径里的 userId 实际要求 unionId。
+union_id = "REPLACE_ME_UNION_ID"
+# 创建待办时的 operatorId；不填则退回 union_id。
+operator_id = "REPLACE_ME_OPERATOR_UNION_ID"
+
+# 日程：主日历固定为 primary。
+calendar_id = "primary"
+
+# 审批：需要先在审批模板 URL 里拿到 processCode；可配置多个。
+approval_process_codes = ["PROC-XXXXXXXXXXXX"]
+
+# 公告：操作人必须是公告管理员。
+announcement_operator_userid = "REPLACE_ME_ANNOUNCEMENT_ADMIN_USERID"
+# 公告分类 ID，可选；留空表示不按分类过滤。
+announcement_category_id = ""

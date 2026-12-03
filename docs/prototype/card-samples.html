@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>钉钉卡片样张 · 校园事务聚合 Agent</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --page-light: #f0f3ef; --page-dark: #111815;
+      --card-light: #fffefa; --card-dark: #19221e;
+      --soft-light: #f5f7f3; --soft-dark: #202b26;
+      --ink-light: #1d2925; --ink-dark: #edf4ef;
+      --muted-light: #64716b; --muted-dark: #a4b2aa;
+      --line-light: #dce3dc; --line-dark: #35433b;
+      --green-light: #176b55; --green-dark: #80d0b1;
+      --green-soft-light: #e4f2eb; --green-soft-dark: #203d32;
+      --amber-light: #996018; --amber-dark: #f1c276;
+      --amber-soft-light: #fff2d7; --amber-soft-dark: #44351e;
+      --red-light: #a63d38; --red-dark: #f19b8f;
+      --red-soft-light: #fae9e6; --red-soft-dark: #462a28;
+      --notice-light: #527c9b; --notice-dark: #9dc2df;
+      --digest-light: #8d7442; --digest-dark: #d1b879;
+      --shadow-light: 0 16px 38px rgb(22 43 34 / 9%); --shadow-dark: 0 18px 42px rgb(0 0 0 / 26%);
+      --button-ink-light: #fff; --button-ink-dark: #11221b;
+      --page: var(--page-light); --card: var(--card-light); --soft: var(--soft-light);
+      --ink: var(--ink-light); --muted: var(--muted-light); --line: var(--line-light);
+      --green: var(--green-light); --green-soft: var(--green-soft-light);
+      --amber: var(--amber-light); --amber-soft: var(--amber-soft-light);
+      --red: var(--red-light); --red-soft: var(--red-soft-light);
+      --notice: var(--notice-light); --digest: var(--digest-light);
+      --shadow: var(--shadow-light); --button-ink: var(--button-ink-light);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) {
+        color-scheme: dark;
+        --page: var(--page-dark); --card: var(--card-dark); --soft: var(--soft-dark);
+        --ink: var(--ink-dark); --muted: var(--muted-dark); --line: var(--line-dark);
+        --green: var(--green-dark); --green-soft: var(--green-soft-dark);
+        --amber: var(--amber-dark); --amber-soft: var(--amber-soft-dark);
+        --red: var(--red-dark); --red-soft: var(--red-soft-dark);
+        --notice: var(--notice-dark); --digest: var(--digest-dark);
+        --shadow: var(--shadow-dark); --button-ink: var(--button-ink-dark);
+      }
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --page: var(--page-dark); --card: var(--card-dark); --soft: var(--soft-dark);
+      --ink: var(--ink-dark); --muted: var(--muted-dark); --line: var(--line-dark);
+      --green: var(--green-dark); --green-soft: var(--green-soft-dark);
+      --amber: var(--amber-dark); --amber-soft: var(--amber-soft-dark);
+      --red: var(--red-dark); --red-soft: var(--red-soft-dark);
+      --notice: var(--notice-dark); --digest: var(--digest-dark);
+      --shadow: var(--shadow-dark); --button-ink: var(--button-ink-dark);
+    }
+    html[data-theme="light"] {
+      color-scheme: light;
+      --page: var(--page-light); --card: var(--card-light); --soft: var(--soft-light);
+      --ink: var(--ink-light); --muted: var(--muted-light); --line: var(--line-light);
+      --green: var(--green-light); --green-soft: var(--green-soft-light);
+      --amber: var(--amber-light); --amber-soft: var(--amber-soft-light);
+      --red: var(--red-light); --red-soft: var(--red-soft-light);
+      --notice: var(--notice-light); --digest: var(--digest-light);
+      --shadow: var(--shadow-light); --button-ink: var(--button-ink-light);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--ink); background:
+        radial-gradient(ellipse at 50% -5%, color-mix(in srgb, var(--green) 15%, transparent), transparent 38rem),
+        var(--page);
+      font-size: 15px; line-height: 1.55;
+    }
+    a { color: inherit; }
+    .page { width: min(100% - 28px, 1120px); margin: auto; padding: 34px 0 60px; }
+    .intro { max-width: 760px; margin: 0 auto 28px; text-align: center; }
+    .eyebrow { color: var(--green); font-size: 12px; font-weight: 850; letter-spacing: .15em; text-transform: uppercase; }
+    h1 { margin: 8px 0 8px; font-size: clamp(29px, 4vw, 44px); line-height: 1.08; letter-spacing: -.04em; }
+    .intro p { color: var(--muted); margin: 0; }
+    .sample-banner {
+      display: inline-flex; gap: 8px; align-items: center; margin-top: 15px; padding: 8px 13px;
+      color: var(--amber); background: var(--amber-soft); border: 1px solid color-mix(in srgb, var(--amber) 30%, var(--line));
+      border-radius: 999px; font-size: 12px; font-weight: 800;
+    }
+    .sample-banner::before { content: "◆"; font-size: 9px; }
+    .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; }
+    .group { padding: 18px; border: 1px solid var(--line); border-radius: 22px; background: color-mix(in srgb, var(--card) 65%, transparent); }
+    .group-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 0 0 14px; }
+    .group-head h2 { margin: 0; font-size: 18px; letter-spacing: -.02em; }
+    .group-head span { color: var(--muted); font-size: 11px; }
+    .phone { max-width: 430px; margin: 0 auto; padding: 12px; border: 1px solid var(--line); border-radius: 22px; background: var(--soft); }
+    .card { position: relative; overflow: hidden; padding: 17px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); box-shadow: var(--shadow); }
+    .card + .card { margin-top: 12px; }
+    .card::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--green); }
+    .card.notice::before { background: var(--notice); }
+    .card.conflict::before { background: var(--red); }
+    .card.digest::before { background: var(--digest); }
+    .kind { display: flex; align-items: center; gap: 7px; color: var(--green); font-size: 11px; font-weight: 850; letter-spacing: .06em; }
+    .kind .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+    .notice .kind { color: var(--notice); }
+    .conflict .kind { color: var(--red); }
+    .digest .kind { color: var(--digest); }
+    h3 { margin: 8px 0 8px; font-size: 19px; line-height: 1.28; letter-spacing: -.025em; }
+    .lead { margin: 8px 0 12px; color: var(--muted); font-size: 14px; }
+    .due { margin: 11px 0 12px; padding: 10px 11px; border-radius: 10px; background: var(--green-soft); color: var(--green); font-size: 14px; font-weight: 850; }
+    .due.urgent { color: var(--red); background: var(--red-soft); }
+    .facts { display: grid; gap: 5px; margin: 10px 0 13px; font-size: 13px; }
+    .fact { display: grid; grid-template-columns: 63px minmax(0, 1fr); gap: 8px; }
+    .fact dt { color: var(--muted); }
+    .fact dd { margin: 0; font-weight: 650; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+    .tag { display: inline-flex; align-items: center; min-height: 24px; padding: 2px 8px; border-radius: 999px; background: var(--soft); color: var(--muted); font-size: 11px; font-weight: 750; }
+    .tag.fresh { color: var(--amber); background: var(--amber-soft); }
+    .tag.alert { color: var(--red); background: var(--red-soft); }
+    .tag.ok { color: var(--green); background: var(--green-soft); }
+    .source-list { display: grid; gap: 7px; margin: 12px 0; }
+    .source-row { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; padding: 9px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--soft); font-size: 12px; }
+    .source-row span:first-child { color: var(--muted); }
+    .source-row strong { text-align: right; }
+    .human-callout { display: flex; gap: 9px; align-items: flex-start; margin: 12px 0; padding: 11px; border: 1px solid color-mix(in srgb, var(--red) 28%, var(--line)); border-radius: 11px; background: var(--red-soft); color: var(--red); font-size: 13px; font-weight: 800; }
+    .human-callout p { margin: 0; color: var(--ink); font-weight: 600; }
+    .digest-list { display: grid; gap: 8px; margin: 12px 0 14px; }
+    .digest-row { display: grid; grid-template-columns: 66px minmax(0, 1fr); gap: 9px; align-items: start; font-size: 13px; }
+    .digest-time { color: var(--green); font-weight: 800; }
+    .digest-row small { display: block; color: var(--muted); font-size: 11px; }
+    .rule { height: 1px; margin: 13px 0; background: var(--line); }
+    .button {
+      display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 46px;
+      padding: 10px 12px; border: 1px solid var(--green); border-radius: 11px;
+      background: var(--green); color: var(--button-ink); font-size: 13px; font-weight: 850; text-align: center; text-decoration: none;
+    }
+    .button:hover { filter: brightness(1.06); }
+    .button.secondary { margin-top: 7px; border-color: var(--line); background: var(--card); color: var(--green); }
+    .meta { display: flex; justify-content: space-between; gap: 8px; margin-top: 10px; color: var(--muted); font-size: 10px; }
+    .source-target { margin-top: 10px; padding: 9px 10px; border-radius: 9px; background: var(--soft); color: var(--muted); font-size: 11px; scroll-margin-top: 12px; }
+    .source-target strong { color: var(--ink); }
+    .annotation { max-width: 430px; margin: 9px auto 0; color: var(--muted); font-size: 11px; }
+    @media (max-width: 760px) {
+      .page { width: min(100% - 20px, 520px); padding-top: 25px; }
+      .gallery { grid-template-columns: 1fr; gap: 16px; }
+      .group { padding: 13px; border-radius: 18px; }
+      .phone { padding: 9px; }
+    }
+    @media (max-width: 360px) {
+      .card { padding: 15px 13px; }
+      .source-row { display: block; }
+      .source-row strong { display: block; margin-top: 3px; text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="intro">
+      <div class="eyebrow">校园事务 · 钉钉卡片</div>
+      <h1>钉钉卡片样张</h1>
+      <p>手机宽度模拟 · 浅色 / 深色随系统切换 · 静态评审原型</p>
+      <div class="sample-banner">以下内容全部为示例数据，不对应真实学生或学校事务</div>
+    </header>
+
+    <div class="gallery">
+      <section class="group" aria-labelledby="transaction-heading">
+        <div class="group-head"><h2 id="transaction-heading">事务卡</h2><span>先看要做什么</span></div>
+        <div class="phone">
+          <article class="card">
+            <div class="kind"><span class="dot"></span>待办 · 示例数据</div>
+            <h3>第 4 章练习提交</h3>
+            <div class="due">今天 · 9 月 18 日（周五）23:59 截止</div>
+            <dl class="facts">
+              <div class="fact"><dt>要做什么</dt><dd>提交练习题 PDF（示例）</dd></div>
+              <div class="fact"><dt>课程</dt><dd>数据结构（示例）</dd></div>
+            </dl>
+            <p class="lead">完成第 4 章练习并上传 PDF。文件命名要求以课程原文为准。</p>
+            <div class="tag-row"><span class="tag">超星（示例）</span><span class="tag ok">1 条来源</span></div>
+            <a class="button" href="#source-tx-normal">↗ 查看原文 · 超星（示例）</a>
+            <div class="meta"><span>事务卡</span><span>示例数据</span></div>
+            <div class="source-target" id="source-tx-normal"><strong>原文入口（示例）：</strong>超星课程作业详情页。</div>
+          </article>
+          <article class="card">
+            <div class="kind"><span class="dot"></span>待办 · 示例数据</div>
+            <h3>实验室安全培训确认</h3>
+            <div class="due">明天 · 9 月 19 日（周六）09:00 截止</div>
+            <dl class="facts">
+              <div class="fact"><dt>要做什么</dt><dd>完成培训确认（示例）</dd></div>
+              <div class="fact"><dt>课程</dt><dd>实验室导论（示例）</dd></div>
+            </dl>
+            <p class="lead">名单来自批量导出，后续状态可能已有更新。</p>
+            <div class="tag-row"><span class="tag">云班课导出（示例）</span><span class="tag fresh">数据截至 9 月 18 日 06:00</span><span class="tag fresh">可能滞后</span></div>
+            <a class="button" href="#source-tx-stale">↗ 查看原文 · 云班课（示例）</a>
+            <div class="meta"><span>事务卡 · 时效标注</span><span>示例数据</span></div>
+            <div class="source-target" id="source-tx-stale"><strong>原文入口（示例）：</strong>云班课培训任务详情页。</div>
+          </article>
+        </div>
+        <p class="annotation">截止时间以“相对提示 + 日期 + 时刻”呈现；导出数据截止时间紧贴来源标注。</p>
+      </section>
+
+      <section class="group" aria-labelledby="notice-heading">
+        <div class="group-head"><h2 id="notice-heading">公告卡</h2><span>先读再核对</span></div>
+        <div class="phone">
+          <article class="card notice">
+            <div class="kind"><span class="dot"></span>公告 · 示例数据</div>
+            <h3>图书馆开放时间调整</h3>
+            <p class="lead">本周末东区阅览室延长开放至 22:00。适用范围以公告原文为准。</p>
+            <dl class="facts">
+              <div class="fact"><dt>适用对象</dt><dd>东区校内读者（示例）</dd></div>
+              <div class="fact"><dt>发布时间</dt><dd>9 月 17 日 16:20（示例）</dd></div>
+            </dl>
+            <div class="tag-row"><span class="tag">钉钉群公告（示例）</span><span class="tag ok">1 条来源</span></div>
+            <a class="button" href="#source-notice-normal">↗ 查看原文 · 钉钉（示例）</a>
+            <div class="meta"><span>公告卡</span><span>示例数据</span></div>
+            <div class="source-target" id="source-notice-normal"><strong>原文入口（示例）：</strong>钉钉图书馆通知原文。</div>
+          </article>
+          <article class="card notice">
+            <div class="kind"><span class="dot"></span>公告 · 示例数据</div>
+            <h3>校车临时线路说明</h3>
+            <p class="lead">因道路施工，北门站点本周临时调整。出行前建议查看最新公告原文。</p>
+            <div class="tag-row"><span class="tag">超星导出（示例）</span><span class="tag fresh">数据截至 9 月 16 日 06:00</span><span class="tag fresh">数据可能滞后</span></div>
+            <a class="button" href="#source-notice-stale">↗ 查看原文 · 超星（示例）</a>
+            <div class="meta"><span>公告卡 · 时效标注</span><span>示例数据</span></div>
+            <div class="source-target" id="source-notice-stale"><strong>原文入口（示例）：</strong>超星通知公告详情页。</div>
+          </article>
+        </div>
+        <p class="annotation">公告不虚构截止时间；数据较旧时说明更新时间和可能滞后。</p>
+      </section>
+
+      <section class="group" aria-labelledby="conflict-heading">
+        <div class="group-head"><h2 id="conflict-heading">冲突卡</h2><span>不可当作普通待办</span></div>
+        <div class="phone">
+          <article class="card conflict">
+            <div class="kind"><span class="dot"></span>信息冲突 · 此条需人工确认</div>
+            <h3>第 3 章实验报告</h3>
+            <p class="lead">截止时间不一致。确认前不按单一截止时间触发提醒。</p>
+            <div class="source-list">
+              <div class="source-row"><span>超星（示例）</span><strong>9 月 20 日 23:59</strong></div>
+              <div class="source-row"><span>智慧树（示例）</span><strong>9 月 21 日 18:00</strong></div>
+            </div>
+            <div class="human-callout"><span aria-hidden="true">!</span><p>此条需人工确认<br><span style="font-weight:600">请由教务老师核对原文并裁决。</span></p></div>
+            <div class="tag-row"><span class="tag alert">字段：截止时间</span><span class="tag">数据均为示例</span></div>
+            <a class="button" href="#source-conflict-xxt">↗ 查看原文 · 超星（示例）</a>
+            <a class="button secondary" href="#source-conflict-tree">↗ 查看原文 · 智慧树（示例）</a>
+            <div class="meta"><span>冲突卡 · 双来源并列</span><span>示例数据</span></div>
+            <div class="source-target" id="source-conflict-xxt"><strong>超星原文入口（示例）：</strong>课程作业详情。</div>
+            <div class="source-target" id="source-conflict-tree"><strong>智慧树原文入口（示例）：</strong>课程作业详情。</div>
+          </article>
+          <article class="card conflict">
+            <div class="kind"><span class="dot"></span>信息冲突 · 此条需人工确认</div>
+            <h3>新生材料提交日期</h3>
+            <p class="lead">行政类高风险事项：两个来源对提交日期说法不同。</p>
+            <div class="source-list">
+              <div class="source-row"><span>教务通知（示例）</span><strong>9 月 23 日 17:00</strong></div>
+              <div class="source-row"><span>钉钉群公告（示例）</span><strong>9 月 24 日 12:00</strong></div>
+            </div>
+            <div class="human-callout"><span aria-hidden="true">!</span><p>此条需人工确认<br><span style="font-weight:600">未裁决前不作为已确认行政要求。</span></p></div>
+            <a class="button" href="#source-conflict-admin">↗ 查看原文 · 教务通知（示例）</a>
+            <a class="button secondary" href="#source-conflict-group">↗ 查看原文 · 钉钉（示例）</a>
+            <div class="meta"><span>冲突卡 · 高风险示例</span><span>示例数据</span></div>
+            <div class="source-target" id="source-conflict-admin"><strong>教务原文入口（示例）：</strong>新生材料通知页。</div>
+            <div class="source-target" id="source-conflict-group"><strong>群公告入口（示例）：</strong>钉钉群公告原文。</div>
+          </article>
+        </div>
+        <p class="annotation">来源值并列、不自动择一；“此条需人工确认”是状态，不是装饰性提示。</p>
+      </section>
+
+      <section class="group" aria-labelledby="digest-heading">
+        <div class="group-head"><h2 id="digest-heading">早报卡</h2><span>一眼掌握</span></div>
+        <div class="phone">
+          <article class="card digest">
+            <div class="kind"><span class="dot"></span>早报 · 9 月 18 日（示例）</div>
+            <h3>今天 2 项待办，1 项 24 小时内截止</h3>
+            <div class="digest-list">
+              <div class="digest-row"><span class="digest-time">23:59</span><span>第 4 章练习提交<small>数据结构（示例） · 今天截止</small></span></div>
+              <div class="digest-row"><span class="digest-time">明天 09:00</span><span>实验室安全培训确认<small>实验室导论（示例） · 明天截止</small></span></div>
+            </div>
+            <div class="rule"></div>
+            <div class="tag-row"><span class="tag alert">需人工确认 1 条（示例）</span><span class="tag">今日课表 2 项（示例）</span></div>
+            <a class="button" href="#source-digest-normal">↗ 查看待办原文 · 超星（示例）</a>
+            <div class="meta"><span>早报 · 待办优先</span><span>示例数据</span></div>
+            <div class="source-target" id="source-digest-normal"><strong>原文入口（示例）：</strong>第 4 章练习课程任务页。</div>
+          </article>
+          <article class="card digest">
+            <div class="kind"><span class="dot"></span>早报 · 9 月 18 日（示例）</div>
+            <h3>今天 1 项待办需要留意</h3>
+            <div class="digest-list">
+              <div class="digest-row"><span class="digest-time">18:00</span><span>实验室安全培训确认<small>实验室导论（示例） · 今天截止</small></span></div>
+            </div>
+            <div class="tag-row"><span class="tag fresh">超星导出数据截至 9 月 17 日 06:00</span><span class="tag fresh">来源数据可能滞后</span></div>
+            <p class="lead">简报反映当前已导入数据的更新时间，不代表平台之后没有更新。</p>
+            <a class="button" href="#source-digest-stale">↗ 查看待办原文 · 超星（示例）</a>
+            <div class="meta"><span>早报 · 时效标注</span><span>示例数据</span></div>
+            <div class="source-target" id="source-digest-stale"><strong>原文入口（示例）：</strong>超星课程培训任务页。</div>
+          </article>
+        </div>
+        <p class="annotation">早报先给当天待办，再显示人工确认与课表；数据更新时间避免误读为空即无事。</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

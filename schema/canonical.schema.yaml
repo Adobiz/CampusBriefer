@@ -1,0 +1,236 @@
+# 校园事务聚合 · 统一数据模型 (Canonical Schema)
+# 所有平台的采集结果都必须落到这里的实体上；平台私有字段保留在 raw.payload，
+# 但下游（语义层/决策层/触达层）只读本 schema。
+version: "0.1"
+timezone: "Asia/Shanghai"
+
+enums:
+  platform: [dingtalk, xxt, zhidao, ybk, manual]
+  role: [student, teacher, staff, hr, admin]
+  item_kind: [assignment, exam, quiz, attendance, live, notice, admin, homework_review, other]
+  item_status: [open, done, cancelled, conflict, expired]
+  evidence_type: [api, email, export, export_automation, manual]
+  source_tier: [realtime, export, manual]
+  confidence_band: [high, medium, low]
+  data_class: [public, internal, sensitive, restricted]
+
+entities:
+
+  Account:
+    description: 跨平台用户身份。一人一行，平台账号在 platform_accounts 中展开。
+    fields:
+      id: {type: string, pk: true, example: "acc_9f2c"}
+      display_name: {type: string}
+      student_no: {type: string, nullable: true}
+      staff_no: {type: string, nullable: true}
+      role: {type: enum, values_from: role}
+      org_unit: {type: string, nullable: true, example: "计算机学院/2024级3班"}
+      data_class: {type: enum, values_from: data_class}
+      platform_accounts:
+        type: "list[object]"
+        fields:
+          platform: {type: enum, values_from: platform}
+          external_id: {type: string}
+          identifier_hint: {type: string, nullable: true, example: "手机号后四位/工号"}
+          link_confidence: {type: float, min: 0, max: 1}
+          verified: {type: bool, default: false}
+
+  Course:
+    description: 课程。跨平台同一门课在此归并，aliases 是融合的支点。
+    fields:
+      id: {type: string, pk: true, example: "crs_2a19"}
+      code: {type: string, nullable: true, example: "CS301"}
+      name: {type: string, example: "数据结构"}
+      term: {type: string, nullable: true, example: "2026-秋"}
+      org_unit: {type: string, nullable: true}
+      teacher_names: {type: "list[string]", default: []}
+      aliases:
+        type: "list[object]"
+        description: 别名条目，含各平台原始课程名与简称，供实体归并使用。
+        fields:
+          platform: {type: enum, values_from: platform}
+          platform_course_id: {type: string}
+          raw_name: {type: string}
+          short_name: {type: string, nullable: true}
+      platform_refs:
+        type: "list[object]"
+        fields:
+          platform: {type: enum, values_from: platform}
+          external_id: {type: string}
+
+  Enrollment:
+    description: 谁在哪门课里、什么角色。
+    fields:
+      id: {type: string, pk: true}
+      account_id: {type: string, fk: Account.id}
+      course_id: {type: string, fk: Course.id}
+      role: {type: enum, values_from: role}
+      status: {type: enum, values: [active, dropped, completed, invited]}
+
+  CourseAlias:
+    description: 课程别名表。跨来源融合的支点，系统自动给候选，人工确认后固化。
+    fields:
+      id: {type: string, pk: true}
+      course_id: {type: string, fk: Course.id}
+      platform: {type: enum, values_from: platform}
+      platform_course_id: {type: string}
+      raw_name: {type: string}
+      short_name: {type: string, nullable: true}
+      link_confidence: {type: float, min: 0, max: 1, default: 0.0}
+      verified: {type: bool, default: false}
+      proposed_by: {type: string, nullable: true, description: "auto | human"}
+
+  Item:
+    description: 统一事务。作业/考试/待办/公告/行政事务都在这里，用 kind 区分。
+    fields:
+      id: {type: string, pk: true}
+      kind: {type: enum, values_from: item_kind}
+      title: {type: string}
+      body_raw: {type: string, nullable: true, description: "原文正文（已规范化的纯文本）"}
+      summary_l1: {type: string, nullable: true, description: "卡片摘要，<=100字"}
+      summary_l2: {type: string, nullable: true, description: "全文摘要，查询归档用"}
+      course_id: {type: string, nullable: true, fk: Course.id}
+      owner_account_id: {type: string, nullable: true, fk: Account.id, description: "责任人"}
+      audience_account_ids: {type: "list[string]", default: [], description: "目标受众"}
+      audience_roles: {type: "list[enum]", values_from: role, default: []}
+      start_at: {type: datetime, nullable: true}
+      due_at: {type: datetime, nullable: true}
+      timezone: {type: string, default: "Asia/Shanghai"}
+      due_expr_raw: {type: string, nullable: true, description: "原文时间表述，如「本周五 18:00 前」"}
+      due_anchor_at: {type: datetime, nullable: true, description: "相对时间所锚定的发布日期"}
+      status: {type: enum, values_from: item_status, default: open}
+      source_tier: {type: enum, values_from: source_tier, default: realtime}
+      data_as_of: {type: datetime, nullable: true, description: "该条数据在源侧的最新时点，用于时效标注"}
+      importance: {type: float, min: 0, max: 1, default: 0.5}
+      confidence: {type: float, min: 0, max: 1, default: 0.0}
+      requires_confirmation: {type: bool, default: false}
+      data_class: {type: enum, values_from: data_class, default: internal}
+      priority_score: {type: float, default: 0.0}
+      priority_reasons: {type: "list[string]", default: [], description: "可解释的优先级依据"}
+      sources:
+        type: "list[object]"
+        description: 跨平台证据集合。溯源与去重的物理载体。
+        fields:
+          platform: {type: enum, values_from: platform}
+          external_id: {type: string}
+          evidence_type: {type: enum, values_from: evidence_type}
+          url: {type: string, nullable: true, description: "跳回源平台（不代理内容）"}
+          published_at: {type: datetime, nullable: true}
+          fetched_at: {type: datetime}
+          raw_hash: {type: string, description: "原始内容哈希，用于变更检测"}
+          excerpt: {type: string, nullable: true, description: "支撑本条抽取的原文片段"}
+          span: {type: string, nullable: true, description: "片段在原文中的字符区间 start:end"}
+          snapshot_ref: {type: string, nullable: true, description: "HTML/JSON/截图存储路径"}
+          authoritative: {type: bool, default: false, description: "该簇内的权威源"}
+      conflicts:
+        type: "list[object]"
+        fields:
+          field: {type: string, description: "冲突字段，如 due_at"}
+          values:
+            type: "list[object]"
+            fields:
+              value: {type: string}
+              platform: {type: enum, values_from: platform}
+              source_ref: {type: string, nullable: true}
+          resolution: {type: string, nullable: true, description: "取早 / 取信官方 / 挂起待确认"}
+          needs_human: {type: bool, default: false}
+      supersedes: {type: "list[string]", default: [], description: "被本条取代的 item_id"}
+      superseded_by: {type: string, nullable: true}
+      first_seen_at: {type: datetime}
+      last_updated_at: {type: datetime}
+
+  Document:
+    description: 附件。试卷、课件、通知附件、表单。
+    fields:
+      id: {type: string, pk: true}
+      name: {type: string}
+      mime: {type: string, nullable: true}
+      size_bytes: {type: integer, nullable: true}
+      sha256: {type: string}
+      storage_path: {type: string}
+      owner_platform: {type: enum, values_from: platform}
+      data_class: {type: enum, values_from: data_class, default: internal}
+      item_id: {type: string, nullable: true, fk: Item.id}
+      expires_at: {type: datetime, nullable: true, description: "留存期到期自动清理"}
+
+  Grade:
+    description: 成绩。独立权限域，默认不进入通用检索索引。
+    fields:
+      id: {type: string, pk: true}
+      account_id: {type: string, fk: Account.id}
+      course_id: {type: string, fk: Course.id}
+      score: {type: float, nullable: true}
+      max_score: {type: float, nullable: true}
+      grade_point: {type: float, nullable: true}
+      published_at: {type: datetime, nullable: true}
+      visible: {type: bool, default: false, description: "默认不推送，仅用于逾期提醒"}
+      data_class: {type: enum, values_from: data_class, default: sensitive}
+
+  Event:
+    description: 原始事件流。只增不改，用于对账、审计与重放。
+    fields:
+      id: {type: string, pk: true}
+      platform: {type: enum, values_from: platform}
+      event_type: {type: string}
+      external_id: {type: string, description: "与 platform 组成幂等键"}
+      occurred_at: {type: datetime}
+      fetched_at: {type: datetime}
+      actor: {type: string, nullable: true}
+      payload: {type: object, description: "平台原始字段，原样保留"}
+      raw_ref: {type: string, nullable: true}
+      raw_hash: {type: string}
+      source_tier: {type: enum, values_from: source_tier, default: realtime}
+      dedup_key: {type: string, nullable: true, description: "内容指纹，用于识别重复内容"}
+      processed: {type: bool, default: false}
+      item_id: {type: string, nullable: true, fk: Item.id}
+
+  SyncState:
+    description: 每个平台每个账号的增量水位，对账用。
+    fields:
+      platform: {type: enum, values_from: platform}
+      account_id: {type: string, fk: Account.id}
+      cursor: {type: string, nullable: true, description: "平台变更游标或 last_modified"}
+      last_pull_at: {type: datetime, nullable: true}
+      last_reconcile_at: {type: datetime, nullable: true}
+      parse_failure_rate: {type: float, default: 0.0}
+      health: {type: enum, values: [ok, degraded, broken], default: ok}
+
+  ImportRun:
+    description: 批量导入批次。教学平台（超星/智慧树/云班课）只能经导出文件进入系统，
+      每批次记录来源文件、口径映射版本与统计，保证口径变更可回溯。
+    fields:
+      id: {type: string, pk: true}
+      platform: {type: enum, values_from: platform}
+      source_label: {type: string, nullable: true, description: "导出文件名或来源后台页"}
+      period_start: {type: datetime, nullable: true}
+      period_end: {type: datetime, nullable: true}
+      fetched_at: {type: datetime}
+      file_sha256: {type: string, nullable: true, description: "原始文件哈希，重复导入判重用"}
+      row_count: {type: integer, default: 0}
+      imported_count: {type: integer, default: 0}
+      mapping_version: {type: string, nullable: true, description: "字段映射与口径归一的版本号"}
+      mapping_json: {type: object, nullable: true}
+      notes: {type: string, nullable: true}
+
+  ReviewTask:
+    description: 人工确认队列。低置信或高风险事项进这里，不自动推送。
+    fields:
+      id: {type: string, pk: true}
+      item_id: {type: string, fk: Item.id}
+      reason: {type: string, description: "低置信 / 时间冲突 / 敏感 / 身份未匹配"}
+      suggested_action: {type: string, nullable: true}
+      state: {type: enum, values: [pending, approved, rejected, merged], default: pending}
+      reviewer_account_id: {type: string, nullable: true, fk: Account.id}
+      decided_at: {type: datetime, nullable: true}
+
+  AuditLog:
+    description: 追加写审计日志，不可修改。
+    fields:
+      id: {type: string, pk: true}
+      at: {type: datetime}
+      actor_account_id: {type: string, nullable: true}
+      action: {type: string, description: "pull | extract | push | approve | export | login"}
+      target_type: {type: string}
+      target_id: {type: string, nullable: true}
+      detail: {type: object, nullable: true}
+      ip: {type: string, nullable: true}

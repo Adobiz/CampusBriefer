@@ -1,0 +1,189 @@
+{
+  "actions": [
+    {
+      "title": "查看原文 · 今日数据结构作业",
+      "url": "https://xxt.example/hw/today"
+    },
+    {
+      "title": "查看原文 · 明日早八小测",
+      "url": "https://ybk.example/quiz/1"
+    },
+    {
+      "title": "查看原文 · 后天上午考试",
+      "url": "https://xxt.example/exam/1"
+    },
+    {
+      "title": "查看原文 · 逾期实验报告",
+      "url": "https://xxt.example/hw/overdue"
+    },
+    {
+      "title": "查看原文 · 期末大作业",
+      "url": "https://zhidao.example/final"
+    }
+  ],
+  "audience_account_ids": [],
+  "card_type": "digest",
+  "lines": [
+    "【本周重点】",
+    "0.90 今日数据结构作业（数据结构），截止 03-10 12:00",
+    "0.80 明日早八小测（数据结构），截止 03-11 07:00",
+    "0.70 后天上午考试（数据结构），截止 03-12 10:00",
+    "0.60 逾期实验报告（数据结构），截止 03-09 18:00",
+    "0.50 期末大作业（数据结构），截止 03-20 09:00",
+    "【逾期追踪】",
+    "[已逾期] 03-09 18:00 逾期实验报告（数据结构）",
+    "【各来源覆盖度】",
+    "学习通：3 条，数据截至 03-09 06:00，是否滞后：是",
+    "云班课：1 条，数据截至 03-10 06:00，是否滞后：否",
+    "知到：1 条，数据截至 03-08 00:00，是否滞后：是",
+    "数据截至 03-10 08:00，学习通、知到 侧数据可能滞后"
+  ],
+  "meta": {
+    "card": {
+      "config": {
+        "enable_forward": false,
+        "wide_screen_mode": true
+      },
+      "elements": [
+        {
+          "content": "**▌ 本周重点**",
+          "tag": "markdown"
+        },
+        {
+          "content": "- 0.90 今日数据结构作业（数据结构），截止 03-10 12:00\n- 0.80 明日早八小测（数据结构），截止 03-11 07:00\n- 0.70 后天上午考试（数据结构），截止 03-12 10:00\n- 0.60 逾期实验报告（数据结构），截止 03-09 18:00\n- 0.50 期末大作业（数据结构），截止 03-20 09:00",
+          "tag": "markdown"
+        },
+        {
+          "content": "**▌ 逾期追踪**",
+          "tag": "markdown"
+        },
+        {
+          "content": "- [已逾期] 03-09 18:00 逾期实验报告（数据结构）",
+          "tag": "markdown"
+        },
+        {
+          "content": "**▌ 各来源覆盖度**",
+          "tag": "markdown"
+        },
+        {
+          "content": "- 学习通：3 条，数据截至 03-09 06:00，是否滞后：是\n- 云班课：1 条，数据截至 03-10 06:00，是否滞后：否\n- 知到：1 条，数据截至 03-08 00:00，是否滞后：是",
+          "tag": "markdown"
+        },
+        {
+          "tag": "hr"
+        },
+        {
+          "content": "数据截至 03-10 08:00，学习通、知到 侧数据可能滞后",
+          "tag": "markdown"
+        },
+        {
+          "actions": [
+            {
+              "tag": "button",
+              "text": {
+                "content": "查看原文 · 今日数据结构作业",
+                "tag": "plain_text"
+              },
+              "type": "primary",
+              "url": "https://xxt.example/hw/today"
+            },
+            {
+              "tag": "button",
+              "text": {
+                "content": "查看原文 · 明日早八小测",
+                "tag": "plain_text"
+              },
+              "type": "primary",
+              "url": "https://ybk.example/quiz/1"
+            },
+            {
+              "tag": "button",
+              "text": {
+                "content": "查看原文 · 后天上午考试",
+                "tag": "plain_text"
+              },
+              "type": "primary",
+              "url": "https://xxt.example/exam/1"
+            },
+            {
+              "tag": "button",
+              "text": {
+                "content": "查看原文 · 逾期实验报告",
+                "tag": "plain_text"
+              },
+              "type": "primary",
+              "url": "https://xxt.example/hw/overdue"
+            },
+            {
+              "tag": "button",
+              "text": {
+                "content": "查看原文 · 期末大作业",
+                "tag": "plain_text"
+              },
+              "type": "primary",
+              "url": "https://zhidao.example/final"
+            }
+          ],
+          "tag": "action"
+        }
+      ],
+      "header": {
+        "template": "indigo",
+        "title": {
+          "content": "本周简报",
+          "tag": "plain_text"
+        }
+      }
+    },
+    "data_as_of": "2026-03-10T08:00:00+08:00",
+    "data_cutoff_note": "数据截至 03-10 08:00，学习通、知到 侧数据可能滞后",
+    "digest": "weekly",
+    "export_platforms": [
+      "xxt",
+      "zhidao"
+    ],
+    "groups": [
+      {
+        "lines": [
+          "0.90 今日数据结构作业（数据结构），截止 03-10 12:00",
+          "0.80 明日早八小测（数据结构），截止 03-11 07:00",
+          "0.70 后天上午考试（数据结构），截止 03-12 10:00",
+          "0.60 逾期实验报告（数据结构），截止 03-09 18:00",
+          "0.50 期末大作业（数据结构），截止 03-20 09:00"
+        ],
+        "title": "本周重点"
+      },
+      {
+        "lines": [
+          "[已逾期] 03-09 18:00 逾期实验报告（数据结构）"
+        ],
+        "title": "逾期追踪"
+      },
+      {
+        "lines": [
+          "学习通：3 条，数据截至 03-09 06:00，是否滞后：是",
+          "云班课：1 条，数据截至 03-10 06:00，是否滞后：否",
+          "知到：1 条，数据截至 03-08 00:00，是否滞后：是"
+        ],
+        "title": "各来源覆盖度"
+      }
+    ],
+    "item_ids": [
+      "itm_today",
+      "itm_tomorrow_am",
+      "itm_tomorrow_pm",
+      "itm_overdue",
+      "itm_far"
+    ],
+    "now": "2026-03-10T08:00:00+08:00"
+  },
+  "subtitle": "03-10 08:00 生成",
+  "tags": [
+    "digest",
+    "weekly",
+    "学习通",
+    "知到",
+    "数据可能滞后"
+  ],
+  "title": "本周简报"
+}

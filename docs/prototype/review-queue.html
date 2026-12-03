@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>人工确认队列 · 校园事务聚合 Agent</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --page-light: #f3f5f2; --page-dark: #111815;
+      --surface-light: #fffefa; --surface-dark: #19221e;
+      --surface-2-light: #f7f8f4; --surface-2-dark: #202b26;
+      --ink-light: #1d2925; --ink-dark: #edf4ef;
+      --muted-light: #64716b; --muted-dark: #a4b2aa;
+      --line-light: #dce3dc; --line-dark: #35433b;
+      --brand-light: #146b55; --brand-dark: #80d0b1;
+      --brand-soft-light: #e3f2eb; --brand-soft-dark: #203d32;
+      --amber-light: #996018; --amber-dark: #f1c276;
+      --amber-soft-light: #fff2d7; --amber-soft-dark: #44351e;
+      --red-light: #a63d38; --red-dark: #f19b8f;
+      --red-soft-light: #fae9e6; --red-soft-dark: #462a28;
+      --blue-light: #365d83; --blue-dark: #a8c9ec;
+      --blue-soft-light: #e8f0f8; --blue-soft-dark: #26394d;
+      --shadow-light: 0 18px 48px rgb(22 43 34 / 8%); --shadow-dark: 0 20px 48px rgb(0 0 0 / 24%);
+      --primary-ink-light: #fff; --primary-ink-dark: #11221b;
+      --page: var(--page-light); --surface: var(--surface-light);
+      --surface-2: var(--surface-2-light); --ink: var(--ink-light);
+      --muted: var(--muted-light); --line: var(--line-light);
+      --brand: var(--brand-light); --brand-soft: var(--brand-soft-light);
+      --amber: var(--amber-light); --amber-soft: var(--amber-soft-light);
+      --red: var(--red-light); --red-soft: var(--red-soft-light);
+      --blue: var(--blue-light); --blue-soft: var(--blue-soft-light);
+      --shadow: var(--shadow-light); --primary-ink: var(--primary-ink-light);
+      --radius: 18px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) {
+        color-scheme: dark;
+        --page: var(--page-dark); --surface: var(--surface-dark);
+        --surface-2: var(--surface-2-dark); --ink: var(--ink-dark);
+        --muted: var(--muted-dark); --line: var(--line-dark);
+        --brand: var(--brand-dark); --brand-soft: var(--brand-soft-dark);
+        --amber: var(--amber-dark); --amber-soft: var(--amber-soft-dark);
+        --red: var(--red-dark); --red-soft: var(--red-soft-dark);
+        --blue: var(--blue-dark); --blue-soft: var(--blue-soft-dark);
+        --shadow: var(--shadow-dark); --primary-ink: var(--primary-ink-dark);
+      }
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --page: var(--page-dark); --surface: var(--surface-dark);
+      --surface-2: var(--surface-2-dark); --ink: var(--ink-dark);
+      --muted: var(--muted-dark); --line: var(--line-dark);
+      --brand: var(--brand-dark); --brand-soft: var(--brand-soft-dark);
+      --amber: var(--amber-dark); --amber-soft: var(--amber-soft-dark);
+      --red: var(--red-dark); --red-soft: var(--red-soft-dark);
+      --blue: var(--blue-dark); --blue-soft: var(--blue-soft-dark);
+      --shadow: var(--shadow-dark); --primary-ink: var(--primary-ink-dark);
+    }
+    html[data-theme="light"] {
+      color-scheme: light;
+      --page: var(--page-light); --surface: var(--surface-light);
+      --surface-2: var(--surface-2-light); --ink: var(--ink-light);
+      --muted: var(--muted-light); --line: var(--line-light);
+      --brand: var(--brand-light); --brand-soft: var(--brand-soft-light);
+      --amber: var(--amber-light); --amber-soft: var(--amber-soft-light);
+      --red: var(--red-light); --red-soft: var(--red-soft-light);
+      --blue: var(--blue-light); --blue-soft: var(--blue-soft-light);
+      --shadow: var(--shadow-light); --primary-ink: var(--primary-ink-light);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 0%, color-mix(in srgb, var(--brand) 10%, transparent), transparent 34rem),
+        var(--page);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+    button, select, input { font: inherit; }
+    button, select { color: inherit; }
+    button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible {
+      outline: 3px solid var(--brand);
+      outline-offset: 3px;
+    }
+    a { color: var(--brand); }
+    .shell { max-width: 1540px; margin: auto; padding: 28px clamp(16px, 3vw, 42px) 48px; }
+    .masthead { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; margin-bottom: 22px; }
+    .eyebrow { color: var(--brand); font-size: 12px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    h1 { margin: 6px 0 4px; font-size: clamp(26px, 3vw, 38px); line-height: 1.12; letter-spacing: -.035em; }
+    .lede { max-width: 680px; color: var(--muted); margin: 8px 0 0; }
+    .sample-stamp {
+      display: inline-flex; align-items: center; gap: 8px; padding: 9px 13px;
+      border: 1px solid color-mix(in srgb, var(--amber) 38%, var(--line));
+      border-radius: 999px; background: var(--amber-soft); color: var(--amber);
+      font-size: 13px; font-weight: 800; white-space: nowrap;
+    }
+    .sample-stamp::before { content: "◆"; font-size: 9px; }
+    .toolbar {
+      display: flex; flex-wrap: wrap; align-items: end; gap: 12px;
+      padding: 16px; background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 18px;
+    }
+    .filter { display: grid; gap: 5px; min-width: 145px; }
+    .filter label { color: var(--muted); font-size: 12px; font-weight: 700; }
+    select {
+      min-height: 42px; padding: 8px 34px 8px 11px; border: 1px solid var(--line);
+      border-radius: 10px; background: var(--surface-2);
+    }
+    .toolbar-spacer { flex: 1; }
+    .button {
+      min-height: 44px; padding: 9px 14px; border: 1px solid var(--line);
+      border-radius: 11px; background: var(--surface); font-weight: 750; cursor: pointer;
+    }
+    .button.primary { border-color: var(--brand); background: var(--brand); color: var(--primary-ink); }
+    .button.quiet { color: var(--muted); }
+    .button:disabled { opacity: .48; cursor: not-allowed; }
+    .queue-layout { display: grid; grid-template-columns: minmax(330px, .82fr) minmax(0, 1.65fr); gap: 18px; align-items: start; }
+    .panel { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 20px 14px; border-bottom: 1px solid var(--line); }
+    .panel-head h2 { margin: 0; font-size: 18px; letter-spacing: -.02em; }
+    .count { color: var(--muted); font-size: 13px; }
+    .count strong { color: var(--ink); font-size: 16px; }
+    .select-all { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
+    input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--brand); }
+    .list { padding: 8px; }
+    .task {
+      position: relative; display: block; width: 100%; text-align: left;
+      padding: 14px 14px 13px; margin: 0 0 6px; border: 1px solid transparent;
+      border-radius: 13px; background: transparent; color: inherit; cursor: pointer;
+    }
+    .task:hover { background: var(--surface-2); }
+    .task.selected { border-color: color-mix(in srgb, var(--brand) 42%, var(--line)); background: var(--brand-soft); }
+    .task-top { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+    .task-title { font-weight: 800; line-height: 1.35; }
+    .task-type { color: var(--muted); font-size: 12px; white-space: nowrap; }
+    .task-meta { color: var(--muted); font-size: 12px; margin: 7px 0 9px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .badge { display: inline-flex; align-items: center; min-height: 24px; padding: 2px 8px; border-radius: 999px; background: var(--surface-2); color: var(--muted); font-size: 11px; font-weight: 750; }
+    .badge.warn { color: var(--amber); background: var(--amber-soft); }
+    .badge.danger { color: var(--red); background: var(--red-soft); }
+    .badge.info { color: var(--blue); background: var(--blue-soft); }
+    .detail { padding: clamp(16px, 1.8vw, 24px); }
+    .detail-kicker { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--muted); font-size: 12px; font-weight: 700; }
+    .detail h2 { margin: 10px 0 8px; font-size: clamp(23px, 2.4vw, 31px); line-height: 1.2; letter-spacing: -.03em; }
+    .detail-summary { color: var(--muted); margin: 0 0 12px; }
+    .alert {
+      display: flex; gap: 11px; align-items: flex-start; margin: 12px 0 15px; padding: 11px 13px;
+      border: 1px solid color-mix(in srgb, var(--amber) 35%, var(--line));
+      border-radius: 13px; background: var(--amber-soft); color: var(--amber);
+    }
+    .alert strong { display: block; color: var(--ink); }
+    .alert p { margin: 3px 0 0; font-size: 13px; }
+    .section { margin-top: 16px; }
+    .section h3 { margin: 0 0 7px; font-size: 14px; }
+    .section-note { margin: -2px 0 8px; color: var(--muted); font-size: 12px; }
+    .meta-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+    .meta-card { padding: 9px 10px; border-radius: 12px; background: var(--surface-2); }
+    .meta-card span { display: block; color: var(--muted); font-size: 11px; margin-bottom: 3px; }
+    .meta-card strong { display: block; font-size: 13px; }
+    .evidence {
+      padding: 12px; border: 1px solid var(--line); border-radius: 13px;
+      background: var(--surface-2); line-height: 1.8;
+    }
+    .evidence-top { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .evidence-top strong { font-size: 13px; }
+    .span-tag { color: var(--blue); font: 700 11px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    mark { padding: 2px 3px; border-radius: 4px; color: var(--ink); background: color-mix(in srgb, #f3c35f 54%, transparent); }
+    .source-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .source {
+      padding: 14px; border: 1px solid var(--line); border-radius: 13px;
+      background: var(--surface);
+    }
+    .source-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); }
+    .source-head strong { color: var(--ink); font-size: 13px; }
+    .source-value { margin: 9px 0 4px; font-size: 20px; font-weight: 850; letter-spacing: -.025em; }
+    .source small { color: var(--muted); font-size: 11px; }
+    .source a { display: inline-flex; align-items: center; min-height: 40px; margin-top: 8px; font-size: 12px; font-weight: 750; text-decoration: none; }
+    .source a:hover { text-decoration: underline; }
+    .source.single { border-left: 3px solid var(--brand); }
+    .source.missing { border-left: 3px solid var(--amber); }
+    .review-rationale { padding: 12px 14px; border-radius: 11px; background: var(--blue-soft); color: var(--blue); font-size: 13px; }
+    .review-rationale strong { color: var(--ink); }
+    .action-area { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); }
+    .action-row { display: flex; flex-wrap: wrap; gap: 9px; }
+    .action-note { color: var(--muted); margin: 10px 0 0; font-size: 12px; }
+    .shortcut { display: inline-block; padding: 1px 5px; border: 1px solid var(--line); border-radius: 5px; color: var(--muted); font: 11px ui-monospace, monospace; }
+    .footnote { margin: 18px 2px 0; color: var(--muted); font-size: 12px; }
+    @media (max-width: 900px) {
+      .queue-layout { grid-template-columns: minmax(280px, .9fr) minmax(0, 1.35fr); gap: 12px; }
+      .source-grid { grid-template-columns: 1fr; }
+      .meta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 719px) {
+      .shell { padding: 18px 12px 30px; }
+      .masthead { display: block; }
+      .sample-stamp { margin-top: 14px; }
+      .toolbar { padding: 12px; gap: 9px; }
+      .filter { min-width: calc(50% - 6px); flex: 1; }
+      .toolbar-spacer { display: none; }
+      .toolbar .button { flex: 1; }
+      .queue-layout { display: flex; flex-direction: column; }
+      .panel { width: 100%; }
+      .list-panel { order: 0; }
+      .detail-panel { order: 1; }
+      .panel-head { padding: 14px; }
+      .list { max-height: 390px; padding: 6px; overflow-y: auto; overscroll-behavior: contain; }
+      .task { padding: 13px 11px; }
+      .detail { padding: 15px 14px 18px; }
+      .source-grid { grid-template-columns: 1fr; }
+      .meta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .action-row .button { flex: 1 1 42%; }
+    }
+    @media (max-width: 390px) {
+      .filter { min-width: 100%; }
+      .meta-grid { grid-template-columns: 1fr; }
+      .task-top { display: block; }
+      .task-type { display: block; margin-top: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <div>
+        <div class="eyebrow">Campus agent · review desk</div>
+        <h1>人工确认队列</h1>
+        <p class="lede">先核对原文和来源，再决定通过、驳回或合并。存在冲突的事项不会作为普通待办自动提醒。</p>
+      </div>
+      <div class="sample-stamp">示例数据 · 非真实学生 / 事务信息</div>
+    </header>
+
+    <section class="toolbar" aria-label="筛选与批量操作">
+      <div class="filter">
+        <label for="platform">平台</label>
+        <select id="platform"><option>全部平台</option><option>超星（示例）</option><option>智慧树（示例）</option><option>云班课（示例）</option><option>钉钉（示例）</option></select>
+      </div>
+      <div class="filter">
+        <label for="kind">事务类型</label>
+        <select id="kind"><option>全部类型</option><option>作业</option><option>考试</option><option>行政</option><option>公告</option></select>
+      </div>
+      <div class="filter">
+        <label for="conflict">是否冲突</label>
+        <select id="conflict"><option>全部</option><option>有冲突</option><option>无冲突</option></select>
+      </div>
+      <div class="filter">
+        <label for="risk">风险等级</label>
+        <select id="risk"><option>全部风险</option><option>高风险</option><option>常规</option></select>
+      </div>
+      <div class="toolbar-spacer"></div>
+      <button class="button" type="button" disabled>批量通过（需符合条件）</button>
+      <button class="button quiet" type="button">导出当前列表</button>
+    </section>
+
+    <div class="queue-layout">
+      <section class="panel list-panel" aria-labelledby="queue-title">
+        <div class="panel-head">
+          <div>
+            <h2 id="queue-title">待审事项</h2>
+            <span class="count"><strong>5</strong> 条 · 均为示例</span>
+          </div>
+          <label class="select-all"><input type="checkbox" aria-label="选择全部可批量处理事项">全选</label>
+        </div>
+        <div class="list">
+          <button class="task" type="button" aria-label="无冲突的示例作业事务">
+            <span class="task-top"><span class="task-title">第 4 章练习提交</span><span class="task-type">作业 · 常规</span></span>
+            <span class="task-meta">示例课程：数据结构（示例） · 2 个来源</span>
+            <span class="badges"><span class="badge">超星（示例）</span><span class="badge">钉钉（示例）</span><span class="badge info">证据齐全</span><span class="badge">无冲突</span></span>
+          </button>
+          <button class="task selected" type="button" aria-current="true" aria-label="已选中：截止时间冲突的示例作业">
+            <span class="task-top"><span class="task-title">第 3 章实验报告</span><span class="task-type">作业 · 常规</span></span>
+            <span class="task-meta">示例课程：数据结构（示例） · 2 个来源</span>
+            <span class="badges"><span class="badge">超星（示例）</span><span class="badge">智慧树（示例）</span><span class="badge danger">截止时间冲突</span><span class="badge warn">需人工确认</span></span>
+          </button>
+          <button class="task" type="button" aria-label="临近截止的示例高风险考试">
+            <span class="task-top"><span class="task-title">期中考试座位确认</span><span class="task-type">考试 · 高风险</span></span>
+            <span class="task-meta">示例课程：统计学（示例） · 今天 14:00 截止</span>
+            <span class="badges"><span class="badge">钉钉（示例）</span><span class="badge danger">临近截止</span><span class="badge warn">高风险需复核</span></span>
+          </button>
+          <button class="task" type="button" aria-label="缺少原文溯源的示例行政事务">
+            <span class="task-top"><span class="task-title">学生证补办材料登记</span><span class="task-type">行政 · 高风险</span></span>
+            <span class="task-meta">对象：20240101（示例） · 原文链接缺失</span>
+            <span class="badges"><span class="badge">云班课（示例）</span><span class="badge warn">原文证据不足</span><span class="badge danger">无溯源</span></span>
+          </button>
+          <button class="task" type="button" aria-label="批量数据滞后的示例事务">
+            <span class="task-top"><span class="task-title">实验室安全培训确认</span><span class="task-type">行政 · 常规</span></span>
+            <span class="task-meta">示例课程：实验室导论（示例） · 数据截至 9 月 16 日 06:00</span>
+            <span class="badges"><span class="badge">超星导出（示例）</span><span class="badge warn">数据可能滞后</span><span class="badge">无字段冲突</span></span>
+          </button>
+        </div>
+      </section>
+
+      <article class="panel detail-panel" aria-labelledby="detail-title">
+        <div class="detail">
+          <div class="detail-kicker">
+            <span>待核对事项 · 示例数据</span>
+            <span class="badge danger">字段冲突</span>
+          </div>
+          <h2 id="detail-title">第 3 章实验报告</h2>
+          <p class="detail-summary">示例课程：数据结构（示例） · 类型：作业 · 当前状态：待人工确认</p>
+
+          <div class="alert" role="note">
+            <span aria-hidden="true">!</span>
+            <div>
+              <strong>此条需人工确认</strong>
+              <p>两个来源给出的截止时间不同。确认前不按单一截止时间触发提醒；请核对各自原文后裁决。</p>
+            </div>
+          </div>
+
+          <section class="section" aria-labelledby="context-heading">
+            <h3 id="context-heading">事项概况</h3>
+            <div class="meta-grid">
+              <div class="meta-card"><span>要做什么</span><strong>提交实验报告 PDF（示例）</strong></div>
+              <div class="meta-card"><span>冲突字段</span><strong>截止时间</strong></div>
+              <div class="meta-card"><span>需处理原因</span><strong>多来源字段冲突</strong></div>
+              <div class="meta-card"><span>本来源截止时间</span><strong>超星：9 月 18 日 06:00（示例）</strong></div>
+              <div class="meta-card"><span>另一来源截止时间</span><strong>智慧树：9 月 18 日 07:10（示例）</strong></div>
+              <div class="meta-card"><span>受影响学生</span><strong>20240101（示例）</strong></div>
+            </div>
+          </section>
+
+          <section class="section" aria-labelledby="evidence-heading">
+            <h3 id="evidence-heading">原文证据</h3>
+            <p class="section-note">高亮为待核对字段；旁边标出它在原文中的位置。</p>
+            <div class="source-grid">
+              <div class="evidence" id="source-superstar">
+                <div class="evidence-top"><strong>超星原文（示例）</strong><span class="span-tag">原文位置：第 4–17 字</span></div>
+                请于 <mark>9 月 20 日 23:59</mark> 前提交实验报告 PDF。<br>
+                <a href="#source-superstar">查看原文 · 超星（示例） ↗</a>
+              </div>
+              <div class="evidence" id="source-tree">
+                <div class="evidence-top"><strong>智慧树原文（示例）</strong><span class="span-tag">原文位置：第 4–17 字</span></div>
+                请于 <mark>9 月 21 日 18:00</mark> 前提交实验报告 PDF。<br>
+                <a href="#source-tree">查看原文 · 智慧树（示例） ↗</a>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" aria-labelledby="compare-heading">
+            <h3 id="compare-heading">来源并列对比</h3>
+            <p class="section-note">原值全部保留，不自动选取其中一项作为最终截止时间。</p>
+            <div class="source-grid">
+              <div class="source">
+                <div class="source-head"><strong>超星（示例）</strong><span class="badge">批量导出</span></div>
+                <div class="source-value">9 月 20 日 23:59</div>
+                <small>数据截至 9 月 18 日 06:00 · 原文片段已标注</small>
+                <a href="#source-superstar">查看原文 · 超星（示例） →</a>
+              </div>
+              <div class="source">
+                <div class="source-head"><strong>智慧树（示例）</strong><span class="badge">批量导出</span></div>
+                <div class="source-value">9 月 21 日 18:00</div>
+                <small>数据截至 9 月 18 日 07:10 · 原文片段已标注</small>
+                <a href="#source-tree">查看原文 · 智慧树（示例） →</a>
+              </div>
+            </div>
+          </section>
+
+          <section class="section">
+            <div class="review-rationale"><strong>确认提示：</strong>请按课程实际要求核对来源并记录决定依据。这里不自动替人选定截止时间。</div>
+          </section>
+
+          <section class="action-area" aria-label="审核操作">
+            <div class="action-row">
+              <button class="button primary" type="button">通过并确认字段</button>
+              <button class="button" type="button">驳回并填写原因</button>
+              <button class="button" type="button">合并到已有事务</button>
+              <button class="button quiet" type="button">暂不处理</button>
+            </div>
+            <p class="action-note">静态评审稿：按钮不提交数据。通过冲突项前须明确裁决字段；驳回应记录原因，合并前须核对目标条目。建议快捷键：<span class="shortcut">A</span> 通过 · <span class="shortcut">R</span> 驳回 · <span class="shortcut">M</span> 合并 · <span class="shortcut">Esc</span> 关闭。</p>
+          </section>
+          <p class="footnote">列表其余示例覆盖：无冲突、临近截止、无原文溯源、导出数据可能滞后。所有姓名、编号、课程、时间和来源内容均为虚构示例。</p>
+        </div>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

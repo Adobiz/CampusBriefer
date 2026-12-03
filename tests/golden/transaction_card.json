@@ -1,0 +1,94 @@
+{
+  "actions": [
+    {
+      "title": "查看原文 · 学习通",
+      "url": "https://xxt.example/hw/3"
+    }
+  ],
+  "audience_account_ids": [],
+  "card_type": "transaction",
+  "lines": [
+    "课程：数据结构",
+    "截止：03-12 18:00",
+    "动作要求：提交第3章课后习题 1-8 的实验报告 PDF",
+    "来源：2 条（学习通、云班课）",
+    "摘要：提交第3章课后习题 1-8 的实验报告 PDF，数据截至 03-10 06:00"
+  ],
+  "meta": {
+    "card": {
+      "config": {
+        "enable_forward": false,
+        "wide_screen_mode": true
+      },
+      "elements": [
+        {
+          "content": "**课程**：数据结构\n**截止**：03-12 18:00\n**动作要求**：提交第3章课后习题 1-8 的实验报告 PDF",
+          "tag": "markdown"
+        },
+        {
+          "content": "**来源：2 条（学习通、云班课）**",
+          "tag": "markdown"
+        },
+        {
+          "content": "摘要：提交第3章课后习题 1-8 的实验报告 PDF，数据截至 03-10 06:00",
+          "tag": "markdown"
+        },
+        {
+          "tag": "hr"
+        },
+        {
+          "actions": [
+            {
+              "tag": "button",
+              "text": {
+                "content": "查看原文 · 学习通",
+                "tag": "plain_text"
+              },
+              "type": "primary",
+              "url": "https://xxt.example/hw/3"
+            }
+          ],
+          "tag": "action"
+        }
+      ],
+      "header": {
+        "template": "blue",
+        "title": {
+          "content": "第3章作业",
+          "tag": "plain_text"
+        }
+      }
+    },
+    "data_as_of": "2026-03-10T06:00:00+08:00",
+    "due_at": "2026-03-12T18:00:00+08:00",
+    "has_excerpt": true,
+    "has_url": true,
+    "item_id": "itm_hw_3",
+    "kind": "assignment",
+    "source_count": 2,
+    "source_tier": "export",
+    "sources": [
+      {
+        "external_id": "xxt-hw-3",
+        "has_excerpt": true,
+        "platform": "xxt",
+        "url": "https://xxt.example/hw/3"
+      },
+      {
+        "external_id": "ybk-3",
+        "has_excerpt": true,
+        "platform": "ybk",
+        "url": ""
+      }
+    ],
+    "status": "open"
+  },
+  "subtitle": "assignment · 数据结构 · 来源 2 条",
+  "tags": [
+    "assignment",
+    "source_tier:export",
+    "学习通",
+    "云班课"
+  ],
+  "title": "第3章作业"
+}

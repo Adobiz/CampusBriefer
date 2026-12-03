@@ -1,0 +1,147 @@
+{
+  "actions": [
+    {
+      "title": "查看原文 · 今日数据结构作业",
+      "url": "https://xxt.example/hw/today"
+    },
+    {
+      "title": "查看原文 · 明日早八小测",
+      "url": "https://ybk.example/quiz/1"
+    },
+    {
+      "title": "查看原文 · 逾期实验报告",
+      "url": "https://xxt.example/hw/overdue"
+    }
+  ],
+  "audience_account_ids": [],
+  "card_type": "digest",
+  "lines": [
+    "【今日待办】",
+    "03-10 12:00 今日数据结构作业（数据结构）",
+    "【24 小时内截止】",
+    "03-11 07:00 明日早八小测（数据结构）",
+    "【逾期未完成】",
+    "[已逾期] 03-09 18:00 逾期实验报告（数据结构）",
+    "数据截至 03-10 08:00，学习通 侧数据可能滞后"
+  ],
+  "meta": {
+    "card": {
+      "config": {
+        "enable_forward": false,
+        "wide_screen_mode": true
+      },
+      "elements": [
+        {
+          "content": "**▌ 今日待办**",
+          "tag": "markdown"
+        },
+        {
+          "content": "- 03-10 12:00 今日数据结构作业（数据结构）",
+          "tag": "markdown"
+        },
+        {
+          "content": "**▌ 24 小时内截止**",
+          "tag": "markdown"
+        },
+        {
+          "content": "- 03-11 07:00 明日早八小测（数据结构）",
+          "tag": "markdown"
+        },
+        {
+          "content": "**▌ 逾期未完成**",
+          "tag": "markdown"
+        },
+        {
+          "content": "- [已逾期] 03-09 18:00 逾期实验报告（数据结构）",
+          "tag": "markdown"
+        },
+        {
+          "tag": "hr"
+        },
+        {
+          "content": "数据截至 03-10 08:00，学习通 侧数据可能滞后",
+          "tag": "markdown"
+        },
+        {
+          "actions": [
+            {
+              "tag": "button",
+              "text": {
+                "content": "查看原文 · 今日数据结构作业",
+                "tag": "plain_text"
+              },
+              "type": "primary",
+              "url": "https://xxt.example/hw/today"
+            },
+            {
+              "tag": "button",
+              "text": {
+                "content": "查看原文 · 明日早八小测",
+                "tag": "plain_text"
+              },
+              "type": "primary",
+              "url": "https://ybk.example/quiz/1"
+            },
+            {
+              "tag": "button",
+              "text": {
+                "content": "查看原文 · 逾期实验报告",
+                "tag": "plain_text"
+              },
+              "type": "primary",
+              "url": "https://xxt.example/hw/overdue"
+            }
+          ],
+          "tag": "action"
+        }
+      ],
+      "header": {
+        "template": "indigo",
+        "title": {
+          "content": "今日早报",
+          "tag": "plain_text"
+        }
+      }
+    },
+    "data_as_of": "2026-03-10T08:00:00+08:00",
+    "data_cutoff_note": "数据截至 03-10 08:00，学习通 侧数据可能滞后",
+    "digest": "morning",
+    "export_platforms": [
+      "xxt"
+    ],
+    "groups": [
+      {
+        "lines": [
+          "03-10 12:00 今日数据结构作业（数据结构）"
+        ],
+        "title": "今日待办"
+      },
+      {
+        "lines": [
+          "03-11 07:00 明日早八小测（数据结构）"
+        ],
+        "title": "24 小时内截止"
+      },
+      {
+        "lines": [
+          "[已逾期] 03-09 18:00 逾期实验报告（数据结构）"
+        ],
+        "title": "逾期未完成"
+      }
+    ],
+    "item_ids": [
+      "itm_today",
+      "itm_tomorrow_am",
+      "itm_overdue"
+    ],
+    "now": "2026-03-10T08:00:00+08:00"
+  },
+  "subtitle": "03-10 08:00 生成",
+  "tags": [
+    "digest",
+    "morning",
+    "学习通",
+    "数据可能滞后"
+  ],
+  "title": "今日早报"
+}

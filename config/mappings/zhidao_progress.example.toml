@@ -1,0 +1,41 @@
+# 智慧树 / 知到（教师端「学习进度 / 学生学习报表」导出）
+#
+# 事实基线：智慧树没有开放平台。官方认可流程是「平台导出 -> 导入校内系统」，
+# 学校侧可用物包括：学习进度与时长（导出实时数据）、学生学习报表、教学数据报告、成绩。
+#
+# ⚠️ 口径（必须写死在配置里，不能与超星混用）：
+#   智慧树「学习进度」= (看完视频数 + 做完章节测验数) / (总视频数 + 总章节测验数)
+#   超  星「学习进度」= 任务点完成率（任务点粒度，且可能含反刍比）
+#   两者分子分母定义不同、统计粒度不同，**不可等同**，也不要把两个平台的 progress
+#   直接放在同一张对比表里排名。详见 docs/IMPORT-PIPELINE.md §2。
+#
+# 计算式：computed 引用 [computed.watched_plus_quiz]，分子分母各自是若干列求和，
+# 因此「已观看视频数 + 章节测验完成数」不需要先拼成一列。
+
+platform = "zhidao"
+source_label = "智慧树 学生学习报表导出"
+kind = "progress"
+period_field = "学期"
+progress_semantics = "watched_video_plus_chapter_quiz_ratio"
+mapping_version = "zhidao-progress-v1"
+
+# 每行是「一个学生 x 一门课」，用模板保证标题在同一课程内按学生区分，
+# 避免把整班学生软键合并成一个 Item。
+title_template = "{课程名称} · {学生姓名}"
+
+[columns]
+title         = ["学生姓名", "姓名"]
+course        = ["课程名称", "课程"]
+student       = ["学号", "学生学号"]
+study_minutes = ["学习时长(分钟)", "学习时长"]
+
+[column_rules.study_minutes]
+type = "int"
+
+[column_rules.progress]
+computed = "watched_plus_quiz"
+to_ratio = true
+
+[computed.watched_plus_quiz]
+numerator   = ["已观看视频数", "章节测验完成数"]
+denominator = ["总视频数", "总章节测验数"]

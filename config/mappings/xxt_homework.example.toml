@@ -1,0 +1,49 @@
+# 超星学习通（教师端「统计」-> 作业/任务点导出）
+#
+# 事实基线：超星开放平台只开放「身份 + 发送通知」，学习数据没有读接口。
+# 唯一官方出口是教师端「统计」里的导出（粒度到 每个学生 x 每个任务）。
+# 本配置把该导出文件映射为 assignment 事件。
+#
+# 口径：progress_semantics = "task_point_rate"
+#   超星的「任务点完成率」= 已完成任务点数 / 任务点总数（可能含反刍比影响）。
+#   归一为 0–1 比例，原值保留在 raw_metric。
+#   ⚠️ 与智慧树的「看完视频数 + 做完章测试数 / 总数」不可等同，见 docs/IMPORT-PIPELINE.md §2。
+
+platform = "xxt"
+source_label = "超星教师端 统计-作业导出"
+kind = "assignment"
+period_field = "学期"
+progress_semantics = "task_point_rate"
+mapping_version = "xxt-homework-v1"
+
+[columns]
+title      = ["作业名称", "作业标题", "title"]
+course     = ["课程名称", "课程", "course"]
+due_at     = ["截止时间", "截止日期", "due"]
+student    = ["学号", "学生学号"]
+score      = ["成绩", "分数"]
+progress   = ["任务点完成率", "学习进度"]
+raw_metric = ["任务点完成率"]
+
+# strip 去掉首尾空白；regex_replace 把连续空白折成一个空格（全角空格也会被 \s 命中）。
+[column_rules.title]
+strip = true
+regex_replace = [["\\s+", " "]]
+
+[column_rules.due_at]
+format = "datetime"
+timezone = "Asia/Shanghai"
+formats = [
+    "%Y-%m-%d %H:%M:%S",
+    "%Y-%m-%d %H:%M",
+    "%Y/%m/%d %H:%M:%S",
+    "%Y/%m/%d %H:%M",
+]
+
+# unit = "percent"：导出里是 85.5 这种百分数；若某行写成 0.855 则按已归一处理并标记 assumed。
+[column_rules.progress]
+unit = "percent"
+to_ratio = true
+
+[column_rules.score]
+type = "float"

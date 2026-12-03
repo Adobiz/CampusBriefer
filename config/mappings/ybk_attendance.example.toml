@@ -1,0 +1,43 @@
+# 云班课 / 蓝墨（「质量基础数据 / 出勤」导出）
+#
+# 事实基线：云班课没有开放平台、没有 webhook、没有系统对系统凭据；
+# 官方唯一集成面是后台「任务中心」的异步导出（发起任务 -> 生成记录 -> 下载）。
+# 本配置把出勤导出映射为 attendance 事件。
+#
+# 口径：progress_semantics 不适用（出勤不是学习进度）。
+#   出勤口径是「出勤次数 / 出勤状态」，与超星任务点完成率、智慧树视频+章测试
+#   都不可等同。出勤状态保留原文（出勤/迟到/缺勤/请假），由下游按需解释。
+#   同一学生的同一班课在多次导出里应合并为同一条记录（title 模板稳定）。
+
+platform = "ybk"
+source_label = "云班课 质量基础数据-出勤导出"
+kind = "attendance"
+mapping_version = "ybk-attendance-v1"
+
+# 出勤导出一行是「一个学生 x 一门班课」，标题带上班课与学号，避免整班合并。
+title_template = "{班课名称} · {学号}"
+
+[columns]
+title            = ["班课名称"]
+course           = ["班课名称", "课程名称"]
+student          = ["学号", "学生学号"]
+teacher          = ["教师姓名", "任课教师"]
+status           = ["出勤状态", "签到状态"]
+attendance_count = ["出勤次数"]
+signed_at        = ["签到时间"]
+
+[column_rules.signed_at]
+format = "datetime"
+timezone = "Asia/Shanghai"
+formats = [
+    "%Y-%m-%d %H:%M:%S",
+    "%Y-%m-%d %H:%M",
+    "%Y/%m/%d %H:%M",
+    "%Y-%m-%d",
+]
+
+[column_rules.attendance_count]
+type = "int"
+
+[column_rules.status]
+strip = true
